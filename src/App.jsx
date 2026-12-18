@@ -1,26 +1,22 @@
-import { useState } from 'react'
-import Hero from './components/Hero'
+import Header from './components/Header'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import { useGithub } from './hooks/useGithub'
+import { config } from './config'
 
 export default function App() {
-  const { profile, repos, status } = useGithub()
-  const [filter, setFilter] = useState(null)
-
-  // 스킬 섹션에서 고르면 필터를 걸고 프로젝트 섹션으로 이동
-  const selectFromSkills = (skill) => {
-    setFilter(skill)
-    if (skill) document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const { repos, status } = useGithub()
 
   return (
-    <main>
-      <Hero profile={profile} />
-      <About />
-      <Skills repos={repos} filter={filter} onSelect={selectFromSkills} />
-      <Projects repos={repos} status={status} filter={filter} onFilter={setFilter} />
-    </main>
+    <div className="page">
+      <Header />
+      <main>
+        <About />
+        <Skills />
+        <Projects repos={repos} status={status} />
+      </main>
+      <footer className="footer">© {new Date().getFullYear()} {config.name}</footer>
+    </div>
   )
 }

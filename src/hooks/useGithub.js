@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { config } from '../config'
 
 const API = 'https://api.github.com'
-const CACHE_KEY = `gh-cache-v2:${config.githubUsername}`
+const CACHE_KEY = `gh-cache-v3:${config.githubUsername}`
 const CACHE_TTL = 1000 * 60 * 30 // 30분
 
 const getJson = (url) =>
@@ -32,6 +32,13 @@ function buildSkills(repo, languages) {
   return [...seen.values()]
 }
 
+// 직무 분류: projectRoles에 적혀 있으면 그대로, 아니면 스킬로 추정
+function buildRoles(name, skills) {
+  if (config.projectRoles[name]) return config.projectRoles[name]
+  const have = new Set(skills.map(norm))
+  return config.roles.filter((r) => r.match.some((m) => have.has(norm(m)))).map((r) => r.id)
+}
+
 async function load() {
   const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null')
   if (cached && Date.now() - cached.at < CACHE_TTL) return cached.data
@@ -43,15 +50,19 @@ async function load() {
   ])
   const picked = pickRepos(list)
   const langs = await Promise.all(picked.map((r) => getJson(r.languages_url).catch(() => ({}))))
-  const repos = picked.map((r, i) => ({
-    id: r.id,
-    name: r.name,
-    description: r.description,
-    url: r.homepage || r.html_url,
-    language: r.language,
-    stars: r.stargazers_count,
-    skills: buildSkills(r, langs[i]),
-  }))
+  const repos = picked.map((r, i) => {
+    const skills = buildSkills(r, langs[i])
+    return {
+      id: r.id,
+      name: r.name,
+      description: r.description,
+      url: r.homepage || r.html_url,
+      stars: r.stargazers_count,
+      year: new Date(r.created_at).getFullYear(),
+      skills,
+      roles: buildRoles(r.name, skills),
+    }
+  })
   const data = { profile: { avatar_url: profile.avatar_url, bio: profile.bio }, repos }
   sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data }))
   return data
