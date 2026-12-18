@@ -60,6 +60,14 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .swatches i { width: 22px; height: 14px; }
 .about { margin-top: 24px; }
 
+/* certifications */
+.certs { list-style: none; padding: 0; margin-bottom: 0; }
+.certs li { display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; padding: 3px 0; }
+.cert-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cert-name { color: #fff; }
+.cert-grade { color: var(--dir); }
+.cert-issuer { color: var(--muted); text-align: right; }
+
 /* role dirs */
 .dirs { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .dirs button {
@@ -99,6 +107,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   body { font-size: 15px; }
   .entry-head { grid-template-columns: 1fr auto; }
   .entry .lang { display: none; }
+  .certs li { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
+  .cert-issuer { text-align: left; font-size: 14px; }
   .fetch { grid-template-columns: 1fr; gap: 20px; }
   .photo { width: 140px; }
   .fetch .kv div { grid-template-columns: 92px 1fr; gap: 8px; }

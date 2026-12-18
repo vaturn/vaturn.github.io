@@ -1,4 +1,5 @@
 import Header from './components/Header'
+import Certifications from './components/Certifications'
 import Projects from './components/Projects'
 import Prompt from './components/Prompt'
 import { useGithub } from './hooks/useGithub'
@@ -16,6 +17,7 @@ export default function App() {
         </div>
         <div className="term-body">
           <Header />
+          <Certifications />
           <Projects repos={repos} status={status} />
           <section className="block">
             <Prompt><span className="cursor" aria-hidden="true" /></Prompt>

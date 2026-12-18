@@ -26,6 +26,14 @@ export const config = {
     { group: 'Tools', items: ['Git', 'GitHub Actions'] },
   ],
 
+  // 자격증 — 최근 취득 순으로 자동 정렬됩니다. grade는 비워도 됩니다.
+  certifications: [
+    { name: '정보처리기사', date: '2025-06-13', issuer: '한국산업인력공단' },
+    { name: 'SQLD', grade: 'SQL 개발자', date: '2025-04-04', issuer: '한국데이터산업진흥원' },
+    { name: 'OPIc (English)', grade: 'IM1', date: '2026-03-29', issuer: 'ACTFL' },
+    { name: 'TOPCIT', grade: '수준 4', date: '2024-10-12', issuer: '정보통신기획평가원' },
+  ],
+
   // 지원 직무 — 프로젝트 목록 위의 탭이 됩니다. 순서대로 표시돼요.
   // match: 이 언어/스킬이 쓰인 프로젝트를 자동으로 이 직무에 넣습니다 (추정용 기본값).
   roles: [
