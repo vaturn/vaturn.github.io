@@ -19,8 +19,15 @@ export const config = {
     { group: 'Tools', items: ['Git', 'GitHub Actions'] },
   ],
 
-  // 비워두면 포크가 아닌 공개 저장소를 최근 업데이트 순으로 보여줍니다.
-  // 특정 저장소만 보여주려면 이름을 적으세요. 예: ['repo-a', 'repo-b']
-  pinnedRepos: [],
+  // 보여줄 프로젝트 — 비워두면 포크가 아닌 공개 저장소를 전부 최근 업데이트 순으로 보여줍니다.
+  // 나중에 고르려면 저장소 이름을 원하는 순서대로 적으세요. 예: ['DistributedSimulator', 'proj']
+  visibleRepos: [],
+  // 목록이 비어 있을 때 숨길 저장소
+  hiddenRepos: ['vaturn'],
+  // GitHub 언어 통계로 알 수 없는 스킬을 프로젝트에 직접 붙이기.
+  // 저장소 topics, 이름에 'react'가 들어간 경우(React)는 자동으로 붙습니다.
+  projectSkills: {
+    // 'DistributedSimulator': ['Node.js'],
+  },
   maxRepos: 12,
 }
