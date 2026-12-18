@@ -2,9 +2,9 @@ import { config } from '../config'
 
 export default function Skills() {
   return (
-    <section className="row" id="skills">
-      <h2 className="label">Skills</h2>
-      <dl className="skill-list">
+    <section>
+      <h2>Skills</h2>
+      <dl className="pairs">
         {config.skills.map((g) => (
           <div key={g.group}>
             <dt>{g.group}</dt>

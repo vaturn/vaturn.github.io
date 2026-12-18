@@ -9,14 +9,16 @@ export default function App() {
   const { repos, status } = useGithub()
 
   return (
-    <div className="page">
+    <main className="page">
       <Header />
-      <main>
-        <About />
-        <Skills />
-        <Projects repos={repos} status={status} />
-      </main>
-      <footer className="footer">© {new Date().getFullYear()} {config.name}</footer>
-    </div>
+      <About />
+      <Projects repos={repos} status={status} />
+      <Skills />
+      <footer className="footer">
+        {config.links.map((l) => (
+          <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+        ))}
+      </footer>
+    </main>
   )
 }

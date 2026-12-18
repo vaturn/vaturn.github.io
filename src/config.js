@@ -5,14 +5,12 @@ export const config = {
   nameKo: '김민석',
   role: 'Software Engineer',
 
-  // 첫 화면의 큰 문장 (\n 으로 줄바꿈). 초안이니 직접 다듬어 주세요.
-  headline: '문제를 끝까지 파고들어\n동작하는 결과물로 만듭니다.',
-
-  // 자기소개 — 문단 하나당 문자열 하나. (초안)
+  // 자기소개 — 문단 하나당 문자열 하나. (초안이니 직접 다듬어 주세요)
   about: [
-    'Java 기반 백엔드부터 TypeScript·React 프론트엔드, C 알고리즘 풀이까지 다양한 영역의 프로젝트를 직접 만들어 왔습니다.',
+    'Java로 백엔드와 데이터베이스를 다루고, C로 알고리즘 문제를 꾸준히 풀어 왔습니다.',
+    '필요하면 TypeScript·React로 화면까지 직접 만들어 동작하는 결과물로 마무리합니다.',
   ],
-  // 연락처 등 링크. 예: { label: 'Email', href: 'mailto:...' }
+  // 페이지 맨 아래 링크. 예: { label: 'Email', href: 'mailto:...' }
   links: [{ label: 'GitHub', href: 'https://github.com/vaturn' }],
 
   // 기술스택 — 공개 저장소에서 쓴 언어를 기준으로 잡은 초안입니다.
