@@ -10,8 +10,14 @@ export const config = {
     'Java로 백엔드와 데이터베이스를 다루고, C로 알고리즘 문제를 꾸준히 풀어 왔습니다.',
     '필요하면 TypeScript·React로 화면까지 직접 만들어 동작하는 결과물로 마무리합니다.',
   ],
-  // 페이지 맨 아래 링크. 예: { label: 'Email', href: 'mailto:...' }
-  links: [{ label: 'GitHub', href: 'https://github.com/vaturn' }],
+  // 프로필 사진 (public 폴더 기준 경로). 비우면 표시 안 함.
+  photo: 'profile.jpg',
+
+  // 상단에 표시되는 연락처 링크. 예: { label: 'Blog', href: 'https://...' }
+  links: [
+    { label: 'Email', href: 'mailto:will6867@naver.com' },
+    { label: 'GitHub', href: 'https://github.com/vaturn' },
+  ],
 
   // 기술스택 — 공개 저장소에서 쓴 언어를 기준으로 잡은 초안입니다.
   skills: [

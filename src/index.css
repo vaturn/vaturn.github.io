@@ -49,9 +49,16 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .comment { color: var(--muted); }
 .comment::before { content: '# '; }
 
-.whoami .name { color: #fff; font-weight: 700; font-size: 26px; letter-spacing: -.01em; }
-.whoami .role { color: var(--path); margin-left: 10px; }
-.whoami .about { margin-top: 10px; }
+/* neofetch */
+.fetch { display: grid; grid-template-columns: 190px 1fr; gap: 36px; align-items: start; margin-top: 16px; }
+.photo { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); filter: saturate(.9); }
+.host { color: var(--prompt); font-weight: 700; }
+.rule { color: var(--muted); line-height: 1; margin: 2px 0 10px; }
+.fetch .name { color: #fff; font-weight: 700; }
+.fetch .kv div { grid-template-columns: 110px 1fr; }
+.swatches { display: flex; margin-top: 16px; }
+.swatches i { width: 22px; height: 14px; }
+.about { margin-top: 24px; }
 
 /* role dirs */
 .dirs { display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -92,7 +99,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   body { font-size: 15px; }
   .entry-head { grid-template-columns: 1fr auto; }
   .entry .lang { display: none; }
-  .kv div { grid-template-columns: 1fr; gap: 0; }
-  .kv div + div { margin-top: 8px; }
+  .fetch { grid-template-columns: 1fr; gap: 20px; }
+  .photo { width: 140px; }
+  .fetch .kv div { grid-template-columns: 92px 1fr; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
