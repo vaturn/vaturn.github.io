@@ -1,7 +1,8 @@
 import Header from './components/Header'
-import About from './components/About'
-import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Skills from './components/Skills'
+import About from './components/About'
+import Prompt from './components/Prompt'
 import { useGithub } from './hooks/useGithub'
 import { config } from './config'
 
@@ -10,15 +11,21 @@ export default function App() {
 
   return (
     <main className="page">
-      <Header />
-      <About />
-      <Projects repos={repos} status={status} />
-      <Skills />
-      <footer className="footer">
-        {config.links.map((l) => (
-          <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-        ))}
-      </footer>
+      <div className="term">
+        <div className="term-bar">
+          <span className="dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="term-title">{config.githubUsername}@github: ~</span>
+        </div>
+        <div className="term-body">
+          <Header />
+          <Projects repos={repos} status={status} />
+          <Skills />
+          <About />
+          <section className="block">
+            <Prompt><span className="cursor" aria-hidden="true" /></Prompt>
+          </section>
+        </div>
+      </div>
     </main>
   )
 }
