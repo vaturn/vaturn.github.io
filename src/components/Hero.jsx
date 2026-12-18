@@ -6,9 +6,11 @@ export default function Hero({ profile }) {
       {profile?.avatar_url && <img className="avatar" src={profile.avatar_url} alt="" />}
       <h1>{config.name}</h1>
       <p className="tagline">{profile?.bio || config.tagline}</p>
-      <a className="btn" href={`https://github.com/${config.githubUsername}`} target="_blank" rel="noreferrer">
-        GitHub
-      </a>
+      <nav className="nav">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+      </nav>
     </header>
   )
 }
